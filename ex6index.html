@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>G.H Petrol Pump</title>
+
+<style>
+
+/* ===== PAGE ===== */
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#020617,#0f172a);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    margin-bottom:30px;
+}
+
+/* ===== PUMPS ===== */
+.pumps{
+    display:flex;
+    gap:25px;
+}
+
+.pump{
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    width:260px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Display */
+.display{
+    background:black;
+    color:#00ff88;
+    font-family:monospace;
+    font-size:22px;
+    padding:12px;
+    border-radius:6px;
+    margin-bottom:15px;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:none;
+    border-radius:6px;
+}
+
+input:focus{
+    outline:none;
+    box-shadow:0 0 8px #22c55e;
+}
+
+/* Buttons */
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* Fuel Colors */
+.super{background:#dc2626;}
+.special{background:#16a34a;}
+.eplus{background:#2563eb;}
+
+.super:hover{background:#b91c1c;}
+.special:hover{background:#15803d;}
+.eplus:hover{background:#1d4ed8;}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⛽ G.H Petrol Pump</h1>
+
+<div class="pumps">
+
+<!-- SUPER -->
+<div class="pump">
+<h2>🔴 Super 98</h2>
+
+<div class="display" id="display98">AED 0.00</div>
+
+<input type="number" id="price98" value="2.74">
+<input type="number" id="liters98" value="0">
+
+<button class="super" onclick="calc('Super 98',98)">Calculate</button>
+<button class="super" onclick="printReceipt('Super 98',98)">Print Receipt</button>
+
+</div>
+
+<!-- SPECIAL -->
+<div class="pump">
+<h2>🟢 Special 95</h2>
+
+<div class="display" id="display95">AED 0.00</div>
+
+<input type="number" id="price95" value="2.63">
+<input type="number" id="liters95" value="0">
+
+<button class="special" onclick="calc('Special 95',95)">Calculate</button>
+<button class="special" onclick="printReceipt('Special 95',95)">Print Receipt</button>
+
+</div>
+
+<!-- EPLUS -->
+<div class="pump">
+<h2>🔵 E-Plus 91</h2>
+
+<div class="display" id="display91">AED 0.00</div>
+
+<input type="number" id="price91" value="2.55">
+<input type="number" id="liters91" value="0">
+
+<button class="eplus" onclick="calc('E-Plus 91',91)">Calculate</button>
+<button class="eplus" onclick="printReceipt('E-Plus 91',91)">Print Receipt</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ===== CALCULATE FUNCTION ===== */
+function calc(type,id){
+
+let price = document.getElementById("price"+id).value;
+let liters = document.getElementById("liters"+id).value;
+
+let total = price * liters;
+
+document.getElementById("display"+id).innerText =
+"AED " + total.toFixed(2);
+
+}
+
+
+/* ===== PRINT RECEIPT FUNCTION ===== */
+function printReceipt(type,id){
+
+let price = document.getElementById("price"+id).value;
+let liters = document.getElementById("liters"+id).value;
+let total = (price * liters).toFixed(2);
+
+let date = new Date().toLocaleString();
+
+/* Open new window */
+let receipt = window.open("", "", "width=300,height=400");
+
+/* Receipt content */
+receipt.document.write(`
+<html>
+<head>
+<title>Receipt</title>
+<style>
+body{font-family:Arial; text-align:center;}
+h2{margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<h2>G.H Petrol Pump</h2>
+<p>${date}</p>
+
+<hr>
+
+<p><strong>Fuel:</strong> ${type}</p>
+<p><strong>Price/L:</strong> AED ${price}</p>
+<p><strong>Liters:</strong> ${liters}</p>
+
+<hr>
+
+<h3>Total: AED ${total}</h3>
+
+<p>Thank you!</p>
+
+</body>
+</html>
+`);
+
+/* Print automatically */
+receipt.print();
+
+}
+
+</script>
+
+</body>
+</html>
