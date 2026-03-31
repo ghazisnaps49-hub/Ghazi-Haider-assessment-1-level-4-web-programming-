@@ -7,116 +7,65 @@
 
 body {
     font-family: Arial, sans-serif;
-}
-
-/* Navigation */
-nav {
-    background-color: #4e342e;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    padding: 15px 40px;
-    align-items: center;
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
-    gap: 20px;
-}
-
-nav a {
-    text-decoration: none;
-    color: white;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #ffcc80;
-}
-
-.logo {
-    font-size: 22px;
-}
-
-/* Hero Section */
-.hero {
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
-                url("https://images.unsplash.com/photo-1578985545062-69928b1d9587");
-    background-size: cover;
-    background-position: center;
-    height: 80vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
     text-align: center;
+    background-color: #f0f4f8;
 }
 
-.hero-content h1 {
-    font-size: 50px;
-    margin-bottom: 15px;
-}
-
-.hero button {
-    padding: 12px 25px;
-    background-color: #ff7043;
-    border: none;
+/* Header */
+header {
+    background-color: #2c3e50;
     color: white;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 6px;
-    transition: 0.3s;
+    padding: 40px 20px;
 }
 
-.hero button:hover {
-    background-color: #e64a19;
-}
-
-/* Recipe Section */
-.recipe-section {
-    padding: 60px 40px;
-    text-align: center;
-    background-color: #f5f5f5;
-}
-
-.recipe-container {
+/* Gallery Layout */
+.gallery {
     display: flex;
     justify-content: center;
     gap: 30px;
-    margin-top: 30px;
+    padding: 50px 20px;
     flex-wrap: wrap;
 }
 
-.card {
+/* Image Card */
+.image-card {
     background: white;
-    padding: 25px;
-    width: 300px;
+    padding: 15px;
     border-radius: 12px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
     transition: 0.3s;
 }
 
-.card:hover {
+.image-card:hover {
     transform: translateY(-8px);
 }
 
-/* Contact Section */
-.contact-section {
-    padding: 50px;
-    text-align: center;
-    background-color: #3e2723;
-    color: white;
+/* Images */
+.image-card img {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+
+    /* CSS Filters (Required) */
+    filter: grayscale(40%) brightness(90%);
+    transition: 0.3s;
 }
 
-.contact-section p {
-    margin: 10px 0;
+/* Remove filter on hover */
+.image-card img:hover {
+    filter: none;
+}
+
+/* Caption */
+.image-card p {
+    margin-top: 10px;
+    font-weight: bold;
 }
 
 /* Footer */
 footer {
-    background-color: #2e1c17;
+    background-color: #2c3e50;
     color: white;
-    text-align: center;
-    padding: 15px;
+    padding: 20px;
 }
